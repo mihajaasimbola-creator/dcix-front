@@ -1,0 +1,29 @@
+<mat-sidenav-container class="container">
+
+  <!-- SIDEBAR FIXE -->
+  <mat-sidenav mode="side" opened class="sidenav">
+    <div class="logo">
+      <i class="fa-solid fa-bolt"></i>
+      <span>DCIX</span>
+    </div>
+
+    <mat-nav-list>
+      <a mat-list-item *ngFor="let m of menus" [routerLink]="m.route">
+        <i class="{{ m.icon }} icon"></i>
+        <span>{{ m.title }}</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <!-- CONTENU VARIABLE -->
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <span>Back Office</span>
+    </mat-toolbar>
+
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

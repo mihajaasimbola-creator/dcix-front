@@ -1,0 +1,46 @@
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top, #1e293b, #020617);
+}
+
+.login-card {
+  width: 360px;
+  padding: 30px;
+  text-align: center;
+  background: #020617;
+  color: white;
+  box-shadow: 0 0 40px #cb224b55;
+}
+
+.title {
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+mat-form-field {
+  width: 100%;
+
+  input {
+    color: #f8fafc;      // texte clair dans l’input
+  }
+
+  .mat-form-field-label {
+    color: #cbd5e1;      // placeholder clair
+  }
+
+  .mat-input-element {
+    background: #1e293b;  // fond légèrement plus clair pour input
+  }
+
+  .mat-form-field-outline {
+    border-color: #cb224b; // contour primaire
+  }
+}
