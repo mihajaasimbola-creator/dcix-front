@@ -1,35 +1,59 @@
-import { Injectable } from '@angular/core';
-import { TokenService } from './token.service';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { tap, Observable, firstValueFrom } from 'rxjs';
 
-@Injectable({ providedIn: 'root' })
+import { TokenService } from './token.service';
+import { environment } from '../../../environments/environment';
+
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthService {
 
-  constructor(private token: TokenService) {}
+  private http = inject(HttpClient);
+  private tokenService = inject(TokenService);
 
-  login(email: string, password: string) {
+  private apiUrl = environment.apiUrl;
 
-    // Simulation d’API
-    if (email === 'admin@test.com') {
-      const fakeToken = this.generateToken('ADMIN');
-      this.token.save(fakeToken);
-      return true;
-    }
+  /**
+   * Connexion réelle au backend
+   */
+  login(username: string, password: string): Observable<any> {
 
-    if (email === 'user@test.com') {
-      const fakeToken = this.generateToken('USER');
-      this.token.save(fakeToken);
-      return true;
-    }
 
-    return false;
+    const body = {
+      username,
+      password
+    };
+
+    console.log(body)
+    
+
+    return this.http.post(`${this.apiUrl}/auth/login`, body).pipe(
+      tap((response: any) => {
+        // ✅ On suppose que le backend renvoie { accessToken: '...' }
+        if (response?.accessToken) {
+          console.log(response)
+        }
+      })
+    );
   }
 
+  /**
+   * Déconnexion
+   */
   logout() {
-    this.token.clear();
+    this.tokenService.clear();
   }
 
-  private generateToken(role: string) {
-    return `header.${btoa(JSON.stringify({ role }))}.signature`;
+  /**
+   * Vérifie si l'utilisateur est connecté
+  */
+  isAuthenticated(): boolean {
+    return !!this.tokenService.get();
+  }
+
+  verifyToken(): Observable<{ valid: boolean }> {
+    return this.http.get<{ valid: boolean }>(`${this.apiUrl}/auth/verify`);
   }
 }
-

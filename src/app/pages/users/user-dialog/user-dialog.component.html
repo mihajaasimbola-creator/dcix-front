@@ -1,0 +1,38 @@
+<h2 mat-dialog-title>{{ data ? 'Modifier l’utilisateur' : 'Créer un nouvel utilisateur' }}</h2>
+    <mat-dialog-content class="dialog-body">
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nom d’utilisateur</mat-label>
+        <input matInput [(ngModel)]="user.username">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width" *ngIf="!data">
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" [(ngModel)]="user.password">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nom complet</mat-label>
+        <input matInput [(ngModel)]="user.fullName">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Email</mat-label>
+        <input matInput [(ngModel)]="user.email">
+      </mat-form-field>
+
+      <mat-checkbox [(ngModel)]="user.isActive">Utilisateur actif</mat-checkbox>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Rôles</mat-label>
+        <mat-select [(ngModel)]="user.roles_id" multiple>
+          <mat-option *ngFor="let r of roles" [value]="r.id">{{ r.name }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end">
+      <button mat-button (click)="dialogRef.close()">Annuler</button>
+      <button mat-raised-button color="primary" (click)="save()">Enregistrer</button>
+    </mat-dialog-actions>

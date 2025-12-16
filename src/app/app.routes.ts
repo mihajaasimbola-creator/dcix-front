@@ -24,6 +24,12 @@ export const routes: Routes = [
           import('./pages/dashboard/dashboard.component')
             .then(m => m.DashboardComponent)
       },
+      {
+        path: 'users',
+        loadComponent: () =>
+            import('./pages/users/users.component')
+              .then(m => m.UsersComponent)
+      },
 
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]

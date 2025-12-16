@@ -9,6 +9,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 
 import { AuthService } from '../../core/services/auth.service';
+import { TokenService } from '../../core/services/token.service';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -31,16 +33,27 @@ export class LoginComponent {
   password = '';
 
   router = inject(Router);
+  private tokenService = inject(TokenService);
+
 
   constructor(private auth: AuthService) {}
 
   login() {
-    const ok = this.auth.login(this.email, this.password);
+    firstValueFrom(this.auth.login(this.email, this.password))
+      .then((response) => {
+        console.log(response);
+        if(response?.access_token) {
+          console.log('acessToken');
+          this.tokenService.save(response.access_token);
+          this.router.navigate(['/dashboard']);
+        }
 
-    if (ok) {
-      this.router.navigate(['/dashboard']);
-    } else {
-      alert('Identifiants invalides');
-    }
+
+      })
+      .catch((error) => {
+        console.error('Erreur de connexion :', error);
+        alert('Échec de la connexion. Veuillez vérifier vos identifiants.');
+      });
+
   }
 }

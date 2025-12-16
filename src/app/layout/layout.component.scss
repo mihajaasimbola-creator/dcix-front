@@ -4,8 +4,9 @@
 
 .sidenav {
   width: 240px;
-  background: #020617;
+  background: #acacac;
   color: white;
+  border-radius: 0px !important;
 }
 
 .logo {
@@ -36,5 +37,43 @@ mat-toolbar {
 .content {
   padding: 20px;
   min-height: calc(100vh - 64px);
-  background: #0f172a;
+}
+.toolbar{
+  display: flex;
+  justify-content: flex-end;
+}
+mat-sidenav {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  
+  .sidebar-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    // RETIRER justify-content: space-between
+    
+    // Les liens de navigation en haut
+    a[mat-list-item] {
+      // styles optionnels
+    }
+    
+    // Le bouton de déconnexion en bas
+    .logout-button {
+      margin-top: auto; // Pousse le bouton en bas
+      text-align: left;
+      width: 100%;
+      border: none;
+      background: none;
+      cursor: pointer;
+      
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.05);
+      }
+      
+      .icon {
+        margin-right: 16px;
+      }
+    }
+  }
 }

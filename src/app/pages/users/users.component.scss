@@ -1,0 +1,59 @@
+.page {
+  padding: 20px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: linear-gradient(135deg,#0984e3,#74b9ff);
+  color: white;
+  padding: 18px;
+  border-radius: 16px;
+
+  .value {
+    font-size: 28px;
+    font-weight: bold;
+  }
+}
+
+.search-card,
+.table-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+}
+
+.role {
+  background: #f2f4f8;
+  padding: 4px 8px;
+  border-radius: 8px;
+  margin-right: 6px;
+  font-size: 12px;
+  color: #cb224b;
+  font-weight: 600;
+}
+.search-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+  .search-field {
+    flex: 1;
+  }
+}
+.active {
+  color: #00b894;
+  font-weight: bold;
+}
+
+.inactive {
+  color: #e17055;
+  font-weight: bold;
+}
+
+

@@ -8,6 +8,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 import { TokenService } from '../core/services/token.service';
+import { MenuItem, MENU_CONFIG } from './menu_config/menu.config';
+import { User } from '../pages/users/user.model';
 
 @Component({
   selector: 'app-layout',
@@ -15,32 +17,30 @@ import { TokenService } from '../core/services/token.service';
   imports: [
     CommonModule,
     RouterModule,
-
     MatSidenavModule,
     MatListModule,
     MatIconModule,
     MatToolbarModule,
   ],
   templateUrl: './layout.component.html',
-  styleUrl: './layout.component.scss'
+  styleUrl: './layout.component.scss',
 })
 export class LayoutComponent {
 
-  role = '';
-  menus: any[] = [];
+  menus: MenuItem[] = [];
+  user: User | null = null;
 
   constructor(private token: TokenService) {
-    this.role = this.token.getRole();
-
-    if (this.role === 'ADMIN') {
-      this.menus = [
-        { title: 'Dashboard', route: '/dashboard', icon: 'fa-solid fa-chart-line' },
-        { title: 'Utilisateurs', route: '/users', icon: 'fa-solid fa-users' },
-      ];
-    } else {
-      this.menus = [
-        { title: 'Dashboard', route: '/dashboard', icon: 'fa-solid fa-chart-line' },
-      ];
-    }
+    const userRoles = this.token.getRoles();
+    this.user = this.token.getCurrentUser();
+    console.log('Current User:', this.user);
+    this.menus = MENU_CONFIG.filter(menu =>
+      menu.roles.some(r => userRoles.includes(r))
+    );
+  }
+  logout() {
+    this.token.clear();
+    window.location.href = '/login';
   }
 }
+
